@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#9f2949">
+<title>24 días, 24 sorpresas</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{
+    --wine:#B83250;
+    --red:#C03950;
+    --pink:#F8D7E8;
+    --pale:#FFF8F5;
+    --gold:#D9B56D;
+    --ink:#8F3048;
+    --green:#174B36;
+}
+}*{box-sizing:border-box}
+
+body{
+    margin:0;
+    min-height:100vh;
+    color:var(--ink);
+    font-family:'DM Sans',sans-serif;
+    background:
+        radial-gradient(circle at 10% 15%, #ffffff 0%, transparent 25%),
+        radial-gradient(circle at 90% 80%, #e8c4ce 0%, transparent 30%),
+        radial-gradient(circle at 50% 50%, #f8e9df 0%, transparent 70%),
+        linear-gradient(135deg, #174B36, #286047 45%, #922D4B);
+    overflow-x:hidden;
+}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#d99aaa 1px,transparent 1px);background-size:24px 24px}
+.screen{display:none;min-height:100vh;padding:28px 18px;position:relative}.screen.active{display:flex;align-items:center;justify-content:center}
+.wrap{width:min(920px,100%);margin:auto;text-align:center;position:relative;z-index:1}
+#welcome .eyebrow{
+    font-size:32px !important;
+    font-weight:900 !important;
+    color:#B83250 !important;
+    letter-spacing:2px !important;
+}
+h1,h2,.script{font-family:'Playfair Display',serif}
+h1{
+    font-size:clamp(3rem,8vw,5.8rem);
+    line-height:1.1;
+    margin:16px 0;
+    color:#B83250;
+    font-weight:800;
+    text-shadow:2px 3px 5px #542d3b25;
+}
+.subtitle{
+    font-size:1.8rem;
+    line-height:1.7;
+    color:#8F3048;
+    font-weight:800;
+    max-width:750px;
+    margin:20px auto;
+}
+.envelope-area{margin:34px auto 22px;max-width:390px;cursor:pointer;filter:drop-shadow(0 18px 25px #9e52652b);transition:transform .25s}
+.envelope-area:hover{transform:translateY(-5px)}
+.envelope{
+    height:225px;
+    position:relative;
+    background:#C9252E;
+    border:7px solid #F3DDBD;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 8px 20px #67202b30;
+}
+
+.envelope:before{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:1;
+    background:
+        linear-gradient(45deg,#A51F2B 50%,transparent 50%) left/50% 100% no-repeat,
+        linear-gradient(-45deg,#A51F2B 50%,transparent 50%) right/50% 100% no-repeat;
+}
+
+.envelope:after{
+    content:"";
+    position:absolute;
+    bottom:0;
+    left:0;
+    width:100%;
+    height:60%;
+    background:#CF252B;
+    clip-path:polygon(0 0,100% 0,50% 100%);
+    z-index:2;
+}
+
+.flap{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:58%;
+    background-color:#D92735;
+    background-image:
+        radial-gradient(circle,#F18A8A 1px,transparent 2px),
+        radial-gradient(circle,#F18A8A 1px,transparent 2px);
+    background-size:22px 22px,30px 30px;
+    background-position:0 0,10px 10px;
+    clip-path:polygon(0 0,100% 0,50% 100%);
+    transform-origin:top;
+    transition:transform .8s;
+    z-index:3;
+}
+.seal{position:absolute;z-index:4;left:50%;top:52%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:var(--wine);color:white;display:grid;place-items:center;font-size:24px;box-shadow:0 4px 12px #7a243b40}
+.envelope.open .flap{transform:rotateX(180deg);z-index:0}.envelope.open .seal{opacity:0}
+.tap{font-size:.86rem;color:#98576a}
+.btn{border:0;border-radius:999px;padding:14px 25px;background:var(--wine);color:white;font:600 .95rem 'DM Sans';cursor:pointer;box-shadow:0 8px 18px #922d4b2c;transition:.2s}
+.btn:hover{transform:translateY(-2px);background:#76213a}.btn.secondary{background:#fff;color:var(--wine);border:1px solid #e7b9c5;box-shadow:none}
+.letter-card{
+    background:
+        radial-gradient(circle at 0 0,#e8c99b 0 2px,transparent 3px),
+        radial-gradient(circle at 100% 0,#e8c99b 0 2px,transparent 3px),
+        radial-gradient(circle at 0 100%,#e8c99b 0 2px,transparent 3px),
+        radial-gradient(circle at 100% 100%,#e8c99b 0 2px,transparent 3px),
+        linear-gradient(135deg,#fff8e8,#f5e4cf,#fff9ed);
+    border:3px double #b68a4b;
+    border-radius:8px;
+    padding:clamp(35px,5vw,55px);
+    max-width:650px;
+    margin:20px auto;
+    box-shadow:0 18px 50px #8e3c5520;
+    text-align:left;
+    position:relative;
+}
+
+.letter-card:before{
+    content:"❄  ✦  🎄";
+    position:absolute;
+    right:18px;
+    top:12px;
+    font-size:20px;
+}
+
+.letter-card h2:after{
+    content:"❄  ✧  ❄";
+    display:block;
+    font-size:18px;
+    color:#b83250;
+    margin-top:10px;
+}
+.letter-card{
+    background:#F7E8CF;
+    border:4px double #B83250;
+    border-radius:12px;
+    padding:clamp(35px,5vw,55px);
+    max-width:650px;
+    margin:20px auto;
+    box-shadow:0 12px 35px #542d3b35;
+    text-align:left;
+    position:relative;
+}
+textarea{
+    width:100%;
+    min-height:220px;
+    resize:vertical;
+    border:1px dashed #B83250;
+    border:none;    
+    padding:16px;
+    background:#F7E8CF;
+    color:#613849;
+    font:1.4rem/2 'Segoe Print', cursive;
+    outline-color:#c56b83;
+    box-sizing:border-box;
+}
+.note{
+    font-size:1rem;
+    color:#922D4B;
+    text-align:center;
+    margin:16px 0 0;
+    font-weight:500;
+    line-height:1.6;
+}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:25px}
+.topline .brand{font-family:'Playfair Display';font-size:1.45rem;color:var(--wine)}
+.progress{font-size:.8rem;color:#986273;background:#fff9;border:1px solid #efd6dd;padding:9px 13px;border-radius:30px}
+.calendar-title{font-size:clamp(2rem,5vw,3.3rem);margin:8px 0;color:var(--wine)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;max-width:760px;margin:28px auto}
+.door{min-height:112px;border:1px solid #e8c1cb;border-radius:16px;background:linear-gradient(145deg,#fff,#f9e5ea);color:var(--wine);cursor:pointer;position:relative;overflow:hidden;box-shadow:0 7px 16px #9c496015;transition:.2s}
+.door:hover:not(:disabled){transform:translateY(-4px);box-shadow:0 12px 20px #9c496025}
+.door strong{display:block;font:700 2rem 'Playfair Display'}.door span{font-size:.72rem;letter-spacing:.06em}
+.door:after{content:"✦";position:absolute;right:10px;top:7px;color:#d2a65e}
+.door:disabled{cursor:not-allowed;filter:saturate(.65);opacity:.65;background:#f1e8e9}
+.door.opened{background:linear-gradient(145deg,#fff4e9,#f8d9df);border-color:#d6ad69}
+.door.opened:after{content:"♥";color:#c94b62}
+.footer{font-size:.78rem;color:#a17683;margin-top:18px}
+.modal{position:fixed;inset:0;background:#3e1c2bb8;display:none;align-items:center;justify-content:center;padding:20px;z-index:10}
+.modal.show{display:flex}.modalbox{background:#fffaf8;border-radius:20px;padding:30px;max-width:460px;width:100%;text-align:center;box-shadow:0 20px 60px #250d18aa;animation:pop .3s ease}
+.modalbox h2{color:var(--wine);font-size:2rem;margin:6px}.modalbox p{line-height:1.8;white-space:pre-wrap}.modal-day{color:#b17b87;font-size:.8rem;letter-spacing:.15em;text-transform:uppercase}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+.snow{position:fixed;top:-10px;color:#fff;opacity:.8;pointer-events:none;z-index:0;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(max-width:520px){.grid{grid-template-columns:repeat(3,1fr);gap:9px}.door{min-height:95px}.topline{justify-content:center}.topline .brand{width:100%;text-align:center}}
+@keyframes snowfall {
+    0% {
+        transform: translateY(-30px) rotate(0deg);
+    }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}.deer{
+    position:absolute;
+    width:90%;
+    left:5%;
+    bottom:-25px;
+    z-index:6;
+    pointer-events:none;
+    display:block;
+}
+
+.deer svg{
+    width:100%;
+    height:auto;
+    display:block;
+}/* Capas del sobre */
+.envelope:before{
+    z-index:1;
+}
+
+.envelope:after{
+    z-index:2;
+}
+
+.envelope .flap{
+    z-index:3;
+}
+
+.envelope .deer{
+    position:absolute;
+    width:72%;
+    left:14%;
+    bottom:-45px;
+    z-index:4;
+    pointer-events:none;
+}
+
+.envelope .deer svg{
+    width:100%;
+    height:auto;
+    display:block;
+}
+
+/* Nariz roja: botón */
+.envelope .seal{
+    position:absolute;
+    left:50%;
+    top:85%;
+    transform:translate(-50%,-50%);
+    width:38px;
+    height:27px;
+    border-radius:50%;
+    background:#D92735;
+    border:2px solid #A51F2B;
+    z-index:5;
+    box-shadow:0 3px 7px #64151c55;
+    cursor:pointer;
+    font-size:0;
+}
+
+/* Al abrir el sobre */
+.envelope.open .flap{
+    z-index:0;
+}
+
+.envelope.open .seal{
+    opacity:0;
+}.note{
+    font-size:18px !important;
+    color:#B83250 !important;
+    font-weight:700 !important;
+}/* ===== REGALO NAVIDEÑO ===== */
+
+#giftStage {
+    padding: 25px 10px;
+    text-align: center;
+}
+
+.gift-instruction {
+    font-size: 23px;
+    font-weight: bold;
+    color: #a52b35;
+    margin-bottom: 35px;
+}
+
+.gift {
+    position: relative;
+    width: 190px;
+    height: 175px;
+    margin: 0 auto;
+    cursor: pointer;
+    perspective: 700px;
+}
+
+.gift-box {
+    position: absolute;
+    bottom: 0;
+    width: 190px;
+    height: 125px;
+    background: linear-gradient(135deg, #e94b52, #a81728);
+    border-radius: 5px 5px 12px 12px;
+    box-shadow: 0 15px 25px #0003;
+    overflow: visible;
+}
+
+.gift-ribbon {
+    position: absolute;
+    left: 76px;
+    width: 38px;
+    height: 100%;
+    background: linear-gradient(90deg, #d5a32e, #ffe28a, #c18a1b);
+}
+
+.gift-box::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 18px;
+    background: #ff7777;
+}
+
+.gift-lid {
+    position: absolute;
+    top: 25px;
+    left: -9px;
+    width: 208px;
+    height: 42px;
+    border-radius: 7px;
+    background: linear-gradient(135deg, #ff666b, #b51d30);
+    box-shadow: 0 5px 10px #0003;
+    z-index: 3;
+    transition: transform 1s ease;
+    transform-origin: left bottom;
+}
+
+.lid-ribbon {
+    position: absolute;
+    left: 85px;
+    width: 38px;
+    height: 100%;
+    background: linear-gradient(90deg, #d5a32e, #ffe28a, #c18a1b);
+}
+
+.gift-bow {
+    position: absolute;
+    z-index: 5;
+    top: -35px;
+    left: 75px;
+    font-size: 48px;
+    transition: 0.6s;
+}
+
+.gift.opened .gift-lid {
+    transform: translate(25px, -110px) rotate(-25deg);
+}
+
+.gift.opened .gift-bow {
+    transform: translateY(-100px) rotate(35deg);
+    opacity: 0;
+}
+
+.gift-hint {
+    margin-top: 25px;
+    color: #a52b35;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+#giftContent {
+    animation: giftReveal 1.2s cubic-bezier(.16,1,.3,1) both;
+    transform-origin: center;
+}
+
+@keyframes giftReveal {
+    0% {
+        opacity: 0;
+        transform: translateY(60px) scale(0.65);
+        filter: blur(12px);
+    }
+
+    60% {
+        opacity: 1;
+        transform: translateY(-8px) scale(1.08);
+        filter: blur(0);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes giftReveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}</style>
+</head>
+<body>
+<section id="welcome" class="screen active"><div class="wrap">
+<div class="eyebrow" style="font-size:24px !important; color:#f7f7f7 !important; font-weight:900 !important;">Una pequeña sorpresa de diciembre</div> <h1>24 días,<br>24 sorpresas</h1>
+ <p class="subtitle"style="font-size:24px !important; color:#f7f7f7  !important; font-weight:900 !important;">Olii amor, aquí hay unas sorpresas esperándote...<br>pero primero, tienes que leer una cartita hecha por mi.</p>
+ <div class="envelope-area" id="envelopeArea" onclick="openEnvelope()">
+  <div class="envelope" id="envelope">
+    <div class="deer">
+        <svg viewBox="0 0 220 190" xmlns="http://www.w3.org/2000/svg">
+
+            <!-- Astas -->
+            <g fill="none" stroke="#64291D" stroke-width="11" stroke-linecap="round">
+                <path d="M75 75 Q45 65 45 35 M48 48 L28 32 M48 48 L65 27"/>
+                <path d="M145 75 Q175 65 175 35 M172 48 L192 32 M172 48 L155 27"/>
+            </g>
+
+            <!-- Orejas -->
+            <ellipse cx="43" cy="100" rx="25" ry="15" fill="#A95032" transform="rotate(25 43 100)"/>
+            <ellipse cx="177" cy="100" rx="25" ry="15" fill="#A95032" transform="rotate(-25 177 100)"/>
+
+            <!-- Cabeza -->
+            <ellipse cx="110" cy="110" rx="72" ry="65" fill="#B96B40"/>
+
+            <!-- Cara -->
+            <ellipse cx="110" cy="130" rx="53" ry="39" fill="#F4C28B"/>
+
+            <!-- Ojos -->
+            <path d="M75 110 Q82 95 89 110" fill="none" stroke="#542719" stroke-width="5" stroke-linecap="round"/>
+            <path d="M131 110 Q138 95 145 110" fill="none" stroke="#542719" stroke-width="5" stroke-linecap="round"/>
+
+            <!-- Mejillas -->
+            <circle cx="68" cy="132" r="12" fill="#EF8585"/>
+            <circle cx="152" cy="132" r="12" fill="#EF8585"/>
+
+            <!-- Nariz -->
+            <ellipse cx="110" cy="126" rx="19" ry="14" fill="#D92735"/>
+            <ellipse cx="104" cy="121" rx="6" ry="3" fill="#F7A1A1"/>
+
+            <!-- Boca -->
+            <path d="M110 141 L110 149" stroke="#64291D" stroke-width="3" stroke-linecap="round"/>
+
+            <!-- Cuello y bufanda -->
+            <path d="M65 166 Q110 183 155 166 L155 181 Q110 195 65 181Z" fill="#B83250"/>
+            <path d="M145 175 L158 188 L145 190Z" fill="#B83250"/>
+
+            <!-- Cascabel -->
+            <circle cx="110" cy="180" r="8" fill="#D9B56D"/>
+        </svg>
+    </div>
+
+    <div class="flap"></div>
+    <div class="seal"></div>
+</div>
+ </div>
+<div class="tap" id="tapText" style="font-size:24px !important; font-weight:900 !important; color:#f7f7f7  !important;">Pulsa el sobre para abrirlo</div></div></section>
+
+<section id="letter" class="screen"><div class="wrap">
+ <div class="eyebrow">Para ti, con cariño</div>
+ <div class="letter-card">
+  <h2>Una cartita para ti</h2>
+<textarea id="letterText" readonly></textarea> </div>
+ <button class="btn" onclick="showCalendar()">Descubrir mis sorpresas ✨</button>
+</div></section>
+
+<section id="calendar" class="screen"><div class="wrap">
+ <div class="topline"><div class="brand">♥ 24 días, 24 sorpresas</div><div class="progress" id="progress">0 de 24 sorpresas descubiertas</div></div>
+ <div class="eyebrow">Diciembre 2026</div><h2 class="calendar-title">Tu calendario especial</h2>
+ <p class="subtitle">Cada día guarda un pequeño detalle para ti.<br>Vuelve mañana para descubrir el siguiente. 💗</p>
+ <div class="grid" id="grid"></div>
+ <div class="footer">Hecho especialmente para ti · Con cariño ♥</div>
+</div></section>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+    <div class="modalbox">
+
+        <div id="giftStage">
+            <div class="gift-instruction">Un regalo para ti ❤️</div>
+
+            <div class="gift" id="gift" onclick="revealGift(event)">
+                <div class="gift-box">
+                    <div class="gift-ribbon"></div>
+                    <div class="gift-bow">🎀</div>
+                </div>
+                <div class="gift-lid" id="giftLid">
+                    <div class="lid-ribbon"></div>
+                </div>
+            </div>
+
+            <p class="gift-hint" id="giftHint">Pulsa el regalo para abrirlo</p>
+        </div>
+
+        <div id="giftContent" style="display:none">
+            <div class="modal-day" id="modalDay">Día 1</div>
+            <h2 id="modalTitle">Una sorpresa</h2>
+            <p id="modalText"></p>
+            <button class="btn" onclick="closeModal()">Cerrar ♥</button>
+        </div>
+
+    </div>
+</div>
+<script>
+// PERSONALIZA AQUÍ: escribe tu carta entre las comillas de LETTER.
+const LETTER = `oliiii amol 
+Si estás leyendo esto, significa que estás a punto de comenzar algo que preparé especialmente para ti.
+Quizás te preguntes qué es todo esto, pero quiero que lo descubras poquito a poquito.
+Preparé 24 días, 24 sorpresas y, sobre todo, 24 pequeñas razones para sacarte una sonrisa.
+Cada día encontrarás algo diferente: algunos recuerdos, palabras que quizás no te digo tan seguido, pequeñas sorpresas y detalles que tienen un significado especial para mí.
+No necesitas hacer nada más que disfrutarlo. Quiero que cada vez que abras una ventanita encuentres un pedacito del cariño que te tengo.
+Puede que no todo sea perfecto, pero cada detalle está hecho con mucho cariño y pensando en ti.
+Así que prepárate, porque tenemos 24 días por delante.
+Sé que no es el mejor regalo del mundo, pero está hecho con todo mi corazón y sufrimiento JAJAJAJA aprendí a programar para hacer esto solo por ti.
+Solo recuerda que te amo muchisisisisimo mi amol.`;
+// PERSONALIZA AQUÍ: cambia título y mensaje de cada una de las 24 sorpresas.
+const surprises = [
+ ["Un mensajito","Hoy solo quiero recordarte que eres alguien muy especial para mí. ❤️"],
+ ["Un recuerdo","Piensa en uno de nuestros momentos favoritos. Yo guardo muchos."],
+ ["Una canción","Hoy te dedico una canción. Cuando la escuches, acuérdate de mí."],
+ ["Una razón","Me encanta compartir mis días contigo."],
+ ["Un deseo","Ojalá hoy tengas un día bonito y lleno de sonrisas."],
+ ["Un mini reto","Mándame una foto de algo que te haya hecho sonreír hoy."],
+ ["Un abrazo pendiente","Te debo un abrazo de esos que duran un poquito más."],
+ ["Un cumplido","Tienes una forma muy tuya de hacer especiales las cosas pequeñas."],
+ ["Nuestro recuerdo","Cada momento bonito contigo merece quedarse guardado."],
+ ["Una pausa","Tómate un ratito para descansar. También mereces consentirte."],
+ ["Una promesa","Quiero seguir creando recuerdos bonitos contigo."],
+ ["Un día especial","Hoy toca recordar algo que nos haya hecho reír muchísimo."],
+ ["Una sorpresa","Si pudiera, hoy te llevaría tu dulce favorito."],
+ ["Una razón más","Me gusta aprender cosas nuevas de ti."],
+ ["Un plan","Tenemos que hacer juntos un plan navideño."],
+ ["Una sonrisa","Espero que esta pequeña sorpresa te saque una sonrisa."],
+ ["Un deseo navideño","Que nunca te falten motivos para ilusionarte."],
+ ["Un recuerdo favorito","Hay momentos sencillos que terminan siendo mis favoritos."],
+ ["Un detalle","Lo pequeño también puede tener muchísimo significado."],
+ ["Un gracias","Gracias por formar parte de mis días."],
+ ["Una canción más","Esta sorpresa es una invitación a escuchar algo bonito."],
+ ["Un abrazo virtual","Te mando un abrazo enorme, aunque sea desde esta pantallita."],
+ ["Ya casi Navidad","La cuenta regresiva está llegando a su final."],
+ ["Feliz Navidad","Espero que tu Navidad esté llena de amor, tranquilidad y momentos bonitos. ❤️"]
+];
+document.getElementById('letterText').value=LETTER;
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
+function openEnvelope(){
+    const e=document.getElementById('envelope');
+    e.classList.add('open');
+
+    document.getElementById('tapText').textContent='Abriendo tu cartita…';
+
+    const song = document.getElementById('christmasSong');
+    song.volume = 0.5;
+    song.play().catch(error => {
+        console.log('No se pudo iniciar la música:', error);
+    });
+
+    setTimeout(()=>show('letter'),650);
+}
+function showCalendar(){show('calendar');render()}
+function todayIndex(){const now=new Date();if(now.getFullYear()<2026||now.getMonth()<11)return 0;if(now.getFullYear()>2026)return 24;if(now.getMonth()>11)return 24;return Math.min(24,now.getDate())}
+function render(){const max=24,grid=document.getElementById('grid');grid.innerHTML='';let count=0; surprises.forEach((s,i)=>{const day=i+1,unlocked=day<=max,btn=document.createElement('button');btn.className='door'+(unlocked?' opened':'');btn.disabled=!unlocked;btn.innerHTML=`<strong>${String(day).padStart(2,'0')}</strong><span>${unlocked?'ABRIR':'CERRADO'}</span>`;if(unlocked){count++;btn.onclick=()=>openSurprise(i)}else btn.title='Disponible el '+day+' de diciembre';grid.appendChild(btn)});
+ document.getElementById('progress').textContent=count+' de 24 sorpresas disponibles'}
+let currentSurprise = 0;
+
+function openSurprise(i) {
+    currentSurprise = i;
+
+    document.getElementById('gift').classList.remove('opened');
+    document.getElementById('giftStage').style.display = 'block';
+    document.getElementById('giftContent').style.display = 'none';
+
+    document.getElementById('giftHint').textContent = 'Pulsa el regalo para abrirlo';
+
+    document.getElementById('modal').classList.add('show');
+}
+
+function revealGift(event) {
+    event.stopPropagation();
+
+    const gift = document.getElementById('gift');
+
+    if (gift.classList.contains('opened')) return;
+
+    gift.classList.add('opened');
+
+    document.getElementById('giftHint').textContent = '¡Tu sorpresa está aquí! ❤️';
+
+    setTimeout(() => {
+        document.getElementById('giftStage').style.display = 'none';
+
+        document.getElementById('modalDay').textContent = 'Día ' + (currentSurprise + 1);
+        document.getElementById('modalTitle').textContent = surprises[currentSurprise][0];
+        document.getElementById('modalText').textContent = surprises[currentSurprise][1];
+
+        document.getElementById('giftContent').style.display = 'block';
+    }, 1100);
+}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+for(let i=0;i<18;i++){const f=document.createElement('div');f.className='snow';f.textContent='❄';f.style.left=Math.random()*100+'vw';f.style.animationDuration=(8+Math.random()*12)+'s';f.style.animationDelay=(-Math.random()*18)+'s';f.style.fontSize=(10+Math.random()*13)+'px';document.body.appendChild(f)}
+function createSnow(){
+    let container = document.createElement('div');
+    container.style.cssText = `
+        position:fixed;
+        inset:0;
+        pointer-events:none;
+        z-index:99999;
+        overflow:hidden;
+    `;
+
+    document.body.appendChild(container);
+
+    for(let i=0;i<70;i++){
+        let snow = document.createElement('div');
+        snow.textContent = '❄';
+
+        snow.style.cssText = `
+            position:absolute;
+            top:-30px;
+            left:${Math.random()*100}%;
+            color:white;
+            font-size:${10+Math.random()*20}px;
+            animation:snowfall ${3+Math.random()*4}s linear forwards;
+        `;
+
+        container.appendChild(snow);
+    }
+
+    setTimeout(()=>container.remove(),7000);
+}</script>
+<audio id="christmasSong" preload="auto">
+    <source src="./mariah-carey.mp3" type="audio/mpeg">
+</audio></body>
+</html>
